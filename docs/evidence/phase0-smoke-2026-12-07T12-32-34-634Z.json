@@ -1,0 +1,328 @@
+{
+  "startedAt": "2026-12-07T12:32:34.634Z",
+  "config": {
+    "bcbctiBaseUrl": "http://127.0.0.1:8080/api",
+    "collectionId": "default",
+    "timeoutMs": 15000,
+    "pollIntervalMs": 3000,
+    "maxPollAttempts": 40,
+    "registryBaseUrl": "http://127.0.0.1:6060",
+    "checksumMode": "raw",
+    "chainRpcUrl": "http://127.0.0.1:8545",
+    "chainId": 31337
+  },
+  "submittedObject": {
+    "type": "indicator",
+    "spec_version": "2.1",
+    "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+    "created": "2026-12-07T12:32:34.750Z",
+    "modified": "2026-12-07T12:32:34.750Z",
+    "name": "Synthetic phishing domain (ThreatShare smoke test)",
+    "description": "SYNTHETIC TEST DATA — not real threat intelligence.",
+    "indicator_types": [
+      "malicious-activity"
+    ],
+    "pattern": "[domain-name:value = 'login-6517104d.example.test']",
+    "pattern_type": "stix",
+    "valid_from": "2026-12-07T12:32:34.750Z",
+    "confidence": 50
+  },
+  "submitStatus": {
+    "id": "a5b6fcc5-0339-4401-9f35-1bacceab9efd",
+    "status": "pending",
+    "request_timestamp": "2026-12-07T12:32:34.942280Z",
+    "total_count": 1,
+    "success_count": 0,
+    "successes": [],
+    "failure_count": 0,
+    "failures": [],
+    "pending_count": 1,
+    "pendings": [
+      {
+        "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+        "version": "2026-12-07T12:32:34.750Z",
+        "x_bcbcti_registry_receipt_id": "b470428c-880b-4dea-b194-4259e379d09f"
+      }
+    ]
+  },
+  "finalStatus": {
+    "id": "a5b6fcc5-0339-4401-9f35-1bacceab9efd",
+    "status": "complete",
+    "request_timestamp": "2026-12-07T12:32:34.942280Z",
+    "total_count": 1,
+    "success_count": 1,
+    "successes": [
+      {
+        "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+        "version": "2026-12-07T12:32:34.750Z",
+        "x_bcbcti_registry_receipt_id": "b470428c-880b-4dea-b194-4259e379d09f"
+      }
+    ],
+    "failure_count": 0,
+    "failures": [],
+    "pending_count": 0,
+    "pendings": []
+  },
+  "manifestRecord": {
+    "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+    "date_added": "2026-12-07T12:32:42.692497Z",
+    "version": "2026-12-07T12:32:34.750Z",
+    "x_bcbcti_registry_tar_id": "urn:tar:eip155.31337:0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "x_bcbcti_registry_receipt_id": "b470428c-880b-4dea-b194-4259e379d09f",
+    "x_bcbcti_registry_version_id": 1
+  },
+  "registryTar": {
+    "id": "urn:tar:eip155.31337:0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "receipt": "b470428c-880b-4dea-b194-4259e379d09f",
+    "checksum": "0xBB2FAEA93E136D38EBE5D60BDA90B9431D676593747CC455EB7658D29C0087D0",
+    "version": 1
+  },
+  "tarPayloadRaw": "{\"@context\":\"urn:tar:...\",\"@type\":\"stixBundle\",\"version\":\"2.1\",\"bundle\":{\"objects\":[{\"url\":\"http://bcbcti-storage.invalid:80/objects/obwxv1XZeCWKT13oodgGRDA83cjiNwXZ57E9c-MX33Y.json\",\"hashes\":{\"SHA-256\":\"obwxv1XZeCWKT13oodgGRDA83cjiNwXZ57E9c\\u002BMX33Y=\"},\"mime_type\":\"application/stix\\u002Bjson;version=2.1\",\"type\":\"artifact\",\"id\":\"artifact--15d46a58-84ec-5c3e-9116-5aa6d9496438\"}],\"type\":\"bundle\",\"id\":\"bundle--afb92f72-a057-43be-a0ec-be26e759b4eb\"}}",
+  "onChain": {
+    "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "totalVersions": "1",
+    "checksumsByIndex": {
+      "0": "bb2faea93e136d38ebe5d60bda90b9431d676593747cc455eb7658d29c0087d0",
+      "1": "error: The contract function \"getChecksum\" reverted with the following reason:"
+    }
+  },
+  "checksumRule": {
+    "rawSha256": "bb2faea93e136d38ebe5d60bda90b9431d676593747cc455eb7658d29c0087d0",
+    "jcsSha256": "5bf02041d314b1837bac7079940d6e1d85646d2c779fcb7ee78f214d61c5da3c",
+    "onChain": "error: The contract function \"getChecksum\" reverted with the following reason:",
+    "rawMatchesOnChain": false,
+    "jcsMatchesOnChain": false,
+    "configuredMode": "raw"
+  },
+  "storedCopy": {
+    "type": "indicator",
+    "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+    "modified": "2026-12-07T12:32:34.750Z",
+    "created": "2026-12-07T12:32:34.750Z",
+    "confidence": 50,
+    "description": "SYNTHETIC TEST DATA — not real threat intelligence.",
+    "indicator_types": [
+      "malicious-activity"
+    ],
+    "name": "Synthetic phishing domain (ThreatShare smoke test)",
+    "pattern": "[domain-name:value = 'login-6517104d.example.test']",
+    "pattern_type": "stix",
+    "spec_version": "2.1",
+    "valid_from": "2026-12-07T12:32:34.750Z"
+  },
+  "artifactCheck": {
+    "artifactUrl": "http://bcbcti-storage.invalid:80/objects/obwxv1XZeCWKT13oodgGRDA83cjiNwXZ57E9c-MX33Y.json",
+    "artifactHash": "obwxv1xzecwkt13oodggrda83cjinwxz57e9c+mx33y=",
+    "ourObjectJcsSha256": "a1bc31bf55d978258a4f5de8a1d80644303cddc8e23705d9e7b13d73e317df76",
+    "ourObjectMatches": false,
+    "storedCopyJcsSha256": "a1bc31bf55d978258a4f5de8a1d80644303cddc8e23705d9e7b13d73e317df76",
+    "storedCopyMatches": false,
+    "storedCopyIdenticalToSubmitted": true
+  },
+  "duplicateResubmission": {
+    "status": {
+      "id": "bf12a93d-f15c-4482-8b02-2de0baa762e6",
+      "status": "complete",
+      "request_timestamp": "2026-12-07T12:32:43.411525Z",
+      "total_count": 1,
+      "success_count": 0,
+      "successes": [],
+      "failure_count": 1,
+      "failures": [
+        {
+          "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+          "version": "2026-12-07T12:32:34.750Z",
+          "message": "duplicate object"
+        }
+      ],
+      "pending_count": 0,
+      "pendings": []
+    },
+    "manifestRecordsAfter": [
+      {
+        "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+        "date_added": "2026-12-07T12:32:42.692497Z",
+        "version": "2026-12-07T12:32:34.750Z",
+        "x_bcbcti_registry_tar_id": "urn:tar:eip155.31337:0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "x_bcbcti_registry_receipt_id": "b470428c-880b-4dea-b194-4259e379d09f",
+        "x_bcbcti_registry_version_id": 1
+      }
+    ]
+  },
+  "finishedAt": "2026-12-07T12:32:43.423Z",
+  "steps": [
+    {
+      "step": "BCBCTI TAXII discovery",
+      "outcome": "pass",
+      "detail": {
+        "title": "BCBCTI TAXII Server",
+        "default": "/api/",
+        "api_roots": [
+          "/api/"
+        ]
+      }
+    },
+    {
+      "step": "Built synthetic STIX 2.1 indicator",
+      "outcome": "info",
+      "detail": {
+        "id": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+        "pattern": "[domain-name:value = 'login-6517104d.example.test']",
+        "jcsSha256": "a1bc31bf55d978258a4f5de8a1d80644303cddc8e23705d9e7b13d73e317df76",
+        "expectedStorageKey": "objects/obwxv1XZeCWKT13oodgGRDA83cjiNwXZ57E9c-MX33Y.json"
+      }
+    },
+    {
+      "step": "TAXII POST objects returned HTTP 202 (submitted, not yet registered)",
+      "outcome": "pass",
+      "detail": {
+        "statusId": "a5b6fcc5-0339-4401-9f35-1bacceab9efd",
+        "status": "pending",
+        "pending": 1,
+        "failures": 0,
+        "receiptId": "b470428c-880b-4dea-b194-4259e379d09f"
+      }
+    },
+    {
+      "step": "TAXII status complete with 1 success",
+      "outcome": "pass",
+      "detail": {
+        "attempts": 2
+      }
+    },
+    {
+      "step": "Manifest maps STIX id to TAR metadata",
+      "outcome": "pass",
+      "detail": {
+        "stixId": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+        "version": "2026-12-07T12:32:34.750Z",
+        "versionMatchesModified": true,
+        "tarId": "urn:tar:eip155.31337:0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "receiptId": "b470428c-880b-4dea-b194-4259e379d09f",
+        "registryVersion": 1
+      }
+    },
+    {
+      "step": "Registry API returned TAR payload",
+      "outcome": "pass",
+      "detail": {
+        "registryChecksum": "0xBB2FAEA93E136D38EBE5D60BDA90B9431D676593747CC455EB7658D29C0087D0",
+        "registryVersion": 1,
+        "payload": {
+          "@context": "urn:tar:...",
+          "@type": "stixBundle",
+          "version": "2.1",
+          "bundle": {
+            "objects": [
+              {
+                "url": "http://bcbcti-storage.invalid:80/objects/obwxv1XZeCWKT13oodgGRDA83cjiNwXZ57E9c-MX33Y.json",
+                "hashes": {
+                  "SHA-256": "obwxv1XZeCWKT13oodgGRDA83cjiNwXZ57E9c+MX33Y="
+                },
+                "mime_type": "application/stix+json;version=2.1",
+                "type": "artifact",
+                "id": "artifact--15d46a58-84ec-5c3e-9116-5aa6d9496438"
+              }
+            ],
+            "type": "bundle",
+            "id": "bundle--afb92f72-a057-43be-a0ec-be26e759b4eb"
+          }
+        }
+      }
+    },
+    {
+      "step": "Read TAR contract on-chain",
+      "outcome": "pass",
+      "detail": {
+        "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "totalVersions": "1",
+        "checksumsByIndex": {
+          "0": "bb2faea93e136d38ebe5d60bda90b9431d676593747cc455eb7658d29c0087d0",
+          "1": "error: The contract function \"getChecksum\" reverted with the following reason:"
+        }
+      }
+    },
+    {
+      "step": "TAR payload checksum rule (configured: raw)",
+      "outcome": "fail",
+      "detail": {
+        "rawSha256": "bb2faea93e136d38ebe5d60bda90b9431d676593747cc455eb7658d29c0087d0",
+        "jcsSha256": "5bf02041d314b1837bac7079940d6e1d85646d2c779fcb7ee78f214d61c5da3c",
+        "onChain": "error: The contract function \"getChecksum\" reverted with the following reason:",
+        "rawMatchesOnChain": false,
+        "jcsMatchesOnChain": false,
+        "configuredMode": "raw"
+      }
+    },
+    {
+      "step": "Artifact hash equals SHA-256(JCS(submitted STIX object))",
+      "outcome": "fail",
+      "detail": {
+        "artifactUrl": "http://bcbcti-storage.invalid:80/objects/obwxv1XZeCWKT13oodgGRDA83cjiNwXZ57E9c-MX33Y.json",
+        "artifactHash": "obwxv1xzecwkt13oodggrda83cjinwxz57e9c+mx33y=",
+        "ourObjectJcsSha256": "a1bc31bf55d978258a4f5de8a1d80644303cddc8e23705d9e7b13d73e317df76",
+        "ourObjectMatches": false,
+        "storedCopyJcsSha256": "a1bc31bf55d978258a4f5de8a1d80644303cddc8e23705d9e7b13d73e317df76",
+        "storedCopyMatches": false,
+        "storedCopyIdenticalToSubmitted": true
+      }
+    },
+    {
+      "step": "Verifier: untampered object → verified",
+      "outcome": "fail",
+      "detail": {
+        "stixObjectId": "indicator--3a0327f7-8966-4a18-87ef-65c1ef106728",
+        "tarId": "urn:tar:eip155.31337:0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "tarVersion": 1,
+        "status": "unavailable",
+        "message": "Chain read failed: The contract function \"getChecksum\" reverted with the following reason:\nTAR: version does not exist\n\nContract Call:\n  address:   0x5fbdb2315678afecb367f032d93f642f64180aa3\n  function:  getChecksum(uint256 version)\n  args:                 (1)\n\nDocs: https://viem.sh/docs/contract/readContract\nDetails: execution reverted: TAR: version does not exist\nVersion: viem@2.58.10",
+        "checks": {},
+        "verifiedAt": "2026-12-07T12:32:43.389Z"
+      }
+    },
+    {
+      "step": "Verifier: tampered local copy → mismatch",
+      "outcome": "fail",
+      "detail": {
+        "status": "unavailable",
+        "message": "Chain read failed: The contract function \"getChecksum\" reverted with the following reason:\nTAR: version does not exist\n\nContract Call:\n  address:   0x5fbdb2315678afecb367f032d93f642f64180aa3\n  function:  getChecksum(uint256 version)\n  args:                 (1)\n\nDocs: https://viem.sh/docs/contract/readContract\nDetails: execution reverted: TAR: version does not exist\nVersion: viem@2.58.10"
+      }
+    },
+    {
+      "step": "Verifier: non-existent TAR version → not green",
+      "outcome": "pass",
+      "detail": {
+        "status": "not_registered",
+        "message": "The Registry API has no payload for this TAR version."
+      }
+    },
+    {
+      "step": "Verifier: unknown TAR → not green",
+      "outcome": "pass",
+      "detail": {
+        "status": "not_registered",
+        "message": "The Registry API has no payload for this TAR version."
+      }
+    },
+    {
+      "step": "Verifier: Registry API down → unavailable (not green)",
+      "outcome": "pass",
+      "detail": {
+        "status": "unavailable",
+        "message": "Registry API unavailable: Registry API unreachable: fetch failed"
+      }
+    },
+    {
+      "step": "Identical resubmission behaviour",
+      "outcome": "info",
+      "detail": {
+        "success": 0,
+        "failed": 1,
+        "failureMessages": [
+          "duplicate object"
+        ],
+        "manifestRecordsForIdAfter": 1
+      }
+    }
+  ]
+}

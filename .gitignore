@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+build/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/wallet*.json
+**/keystore/
+infra/**/.env
+infra/**/secrets/
+
+# supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+*.log
+npm-debug.log*
+pnpm-debug.log*

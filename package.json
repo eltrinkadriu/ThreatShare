@@ -1,0 +1,36 @@
+{
+  "name": "threatshare",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ThreatShare — Trusted Cyber Threat Intelligence Network (PoC)",
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @threatshare/api --filter @threatshare/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "compellio:up": "docker compose -f infra/compellio/docker-compose.yml up -d",
+    "compellio:down": "docker compose -f infra/compellio/docker-compose.yml down",
+    "compellio:logs": "docker compose -f infra/compellio/docker-compose.yml logs -f --tail=100",
+    "compellio:reset": "docker compose -f infra/compellio/docker-compose.yml down -v",
+    "compellio:up:shadownet": "docker compose --env-file .env -p threatshare-shadownet -f infra/compellio/docker-compose.yml -f infra/compellio/docker-compose.shadownet.yml up -d bcbcti registry-api",
+    "compellio:down:shadownet": "docker compose --env-file .env -p threatshare-shadownet -f infra/compellio/docker-compose.yml -f infra/compellio/docker-compose.shadownet.yml down",
+    "compellio:logs:shadownet": "docker compose --env-file .env -p threatshare-shadownet -f infra/compellio/docker-compose.yml -f infra/compellio/docker-compose.shadownet.yml logs -f --tail=100",
+    "smoke:bcbcti": "tsx scripts/bcbcti-smoke.ts",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/db.ts migrate",
+    "db:test": "tsx --env-file-if-exists=.env scripts/db.ts test",
+    "e2e": "tsx scripts/e2e.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "seed:fill": "tsx scripts/seed-fill.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

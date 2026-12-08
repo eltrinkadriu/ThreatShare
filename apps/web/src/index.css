@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: <html class="dark">. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Semantic design tokens. Components use these (bg-surface, text-muted, border-line…)
+ * instead of raw palette colors, so light and dark themes come from one place.
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-active: var(--active);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-link: var(--link);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-sidebar: var(--sidebar);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --active: #eceef5;
+  --field: #ffffff;
+  --line: #e5e7ef;
+  --line-strong: #d4d8e3;
+  --fg: #111827;
+  --fg-2: #374151;
+  --muted: #5b6375;
+  --subtle: #7b8396;
+  --faint: #a4abbb;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-fg: #ffffff;
+  --link: #4338ca;
+  --ok: #047857;
+  --warn: #b45309;
+  --danger: #be123c;
+  --info: #1d4ed8;
+  --sidebar: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0a0c12;
+  --surface: #11141c;
+  --surface-2: #171b26;
+  --active: #1e2331;
+  --field: #0d1017;
+  --line: #222736;
+  --line-strong: #2e3447;
+  --fg: #eef0f6;
+  --fg-2: #c8cdda;
+  --muted: #9aa1b3;
+  --subtle: #737b8f;
+  --faint: #4f566a;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-fg: #ffffff;
+  --link: #a5b4fc;
+  --ok: #6ee7b7;
+  --warn: #fcd34d;
+  --danger: #fda4af;
+  --info: #93c5fd;
+  --sidebar: #0d1017;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+/* Tables inside cards get a consistent, airy look. */
+table thead th {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}

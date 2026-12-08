@@ -1,0 +1,19 @@
+# Override: run the Registry API against Etherlink Shadownet instead of local Anvil.
+#
+#   pnpm compellio:down            # stop the local stack first (same ports)
+#   pnpm compellio:up:shadownet    # BCBCTI + Registry API on Shadownet, no Anvil
+#
+# Uses its own compose project name (threatshare-shadownet), so its volumes are separate from the
+# local Anvil stack's. The wallet key comes from DCAP_PRIVATE_KEY in the repository's untracked
+# .env: a dedicated test-only wallet funded from the Shadownet faucet. Never a real-funds key.
+
+services:
+  registry-api:
+    depends_on: !reset []
+    environment:
+      DCAP__PrivateKey: ${DCAP_PRIVATE_KEY:?set DCAP_PRIVATE_KEY in .env to a funded test-only Shadownet wallet}
+      DCAP__BlockchainUrl: https://node.shadownet.etherlink.com
+      DCAP__BlockchainId: "127823"
+
+  ethereum:
+    profiles: [anvil]

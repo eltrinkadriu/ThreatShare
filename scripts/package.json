@@ -1,0 +1,16 @@
+{
+  "name": "@threatshare/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@threatshare/bcbcti-client": "workspace:^",
+    "@threatshare/stix": "workspace:^",
+    "@threatshare/verifier": "workspace:^",
+    "postgres": "^4.2.0"
+  }
+}

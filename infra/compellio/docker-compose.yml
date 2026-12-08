@@ -1,0 +1,79 @@
+# Local, PRIVATE Compellio stack for ThreatShare development.
+#
+# Based on compellio/bcbcti docs/examples/docker-compose.dcap.yaml (BCBCTI v1.0.0-rc.3).
+#
+# SECURITY: BCBCTI and DCAP.Web implement NO authentication. Every published port is
+# bound to 127.0.0.1 so nothing is reachable from the LAN/internet. Only the ThreatShare
+# API (running on this host) may call these services. Do not change the bindings to 0.0.0.0.
+#
+# The Anvil private key below is Anvil's publicly-known default dev account #0.
+# It is ONLY valid for this throwaway local chain. Never fund it on a live network.
+# For Etherlink Shadownet use a dedicated test-only wallet passed via an untracked .env.
+
+name: threatshare-compellio
+
+services:
+  bcbcti:
+    image: ghcr.io/compellio/bcbcti:v1.0.0-rc.3
+    depends_on: [registry-api]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      RegistryAPI__ServiceUrl: http://registry-api:8080
+      # DCAP.Web cannot handle concurrent registrations (BCBCTI docs/configuration.md)
+      BCBCTI__Ingestion__MaxConcurrentIngestions: "1"
+      # Default is 30 minutes; poll the Registry API every 5s for local development
+      BCBCTI__Ingestion__ReconciliationFrequency: "00:00:05"
+      BCBCTI__Ingestion__PendingOperationTimeout: "00:30:00"
+      # Location written into the STIX artifact pointer. Storage is NOT served publicly in this PoC;
+      # ThreatShare reads objects back through the TAXII objects endpoint.
+      BCBCTI__Storage__FileSystem__PublicBaseUrl: http://bcbcti-storage.invalid/
+    volumes:
+      - bcbcti-data:/data
+    networks: [compellio]
+
+  registry-api:
+    image: ghcr.io/compellio/dcap-web:latest
+    depends_on: [ethereum]
+    ports:
+      - "127.0.0.1:6060:8080"
+    environment:
+      DCAP__PrivateKey: ${DCAP_PRIVATE_KEY:-0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80}
+      DCAP__BlockchainUrl: ${DCAP_BLOCKCHAIN_URL:-http://ethereum:8545/}
+      DCAP__BlockchainId: ${DCAP_BLOCKCHAIN_ID:-31337}
+      DCAP__UriPrefix: http://127.0.0.1:6060/api/v1/TAR/
+    volumes:
+      - registry-data:/data
+    networks: [compellio]
+
+  ethereum:
+    image: ghcr.io/foundry-rs/foundry:stable
+    entrypoint: ["anvil"]
+    command: ["--host", "0.0.0.0", "--state", "/state/anvil.json"]
+    stop_grace_period: 30s
+    user: root
+    ports:
+      - "127.0.0.1:8545:8545"
+    volumes:
+      - anvil-state:/state
+    networks: [compellio]
+
+  explorer:
+    # Optional local block explorer: docker compose --profile explorer up -d
+    profiles: [explorer]
+    image: otterscan/otterscan:latest
+    depends_on: [ethereum]
+    ports:
+      - "127.0.0.1:5100:80"
+    environment:
+      ERIGON_URL: "http://127.0.0.1:8545"
+    networks: [compellio]
+
+networks:
+  compellio:
+    driver: bridge
+
+volumes:
+  bcbcti-data:
+  registry-data:
+  anvil-state:

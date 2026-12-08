@@ -1,0 +1,894 @@
+{
+  "startedAt": "2026-12-07T13:39:22.231Z",
+  "run": "2832b8",
+  "config": {
+    "bcbcti": "http://127.0.0.1:8080/api",
+    "registry": "http://127.0.0.1:6060",
+    "checksumMode": "raw",
+    "chain": "http://127.0.0.1:8545",
+    "chainId": 31337,
+    "maxPublishTlp": "green"
+  },
+  "organizations": {
+    "A": {
+      "id": "75c833ac-8cee-400e-9471-9e8871cec49e",
+      "name": "E2E A 2832b8",
+      "slug": "e2e-a-2832b8",
+      "description": null,
+      "organizationType": "other",
+      "verificationStatus": "unverified",
+      "createdAt": "2026-12-07T13:39:24.073184+00:00",
+      "role": "owner"
+    },
+    "B": {
+      "id": "c25f49d0-c41d-4319-94fa-4aab6db5aabe",
+      "name": "E2E B 2832b8",
+      "slug": "e2e-b-2832b8",
+      "description": null,
+      "organizationType": "other",
+      "verificationStatus": "unverified",
+      "createdAt": "2026-12-07T13:39:24.152629+00:00",
+      "role": "owner"
+    },
+    "C": {
+      "id": "83df76ab-0f2e-4344-a65d-96bee798395f",
+      "name": "E2E C 2832b8",
+      "slug": "e2e-c-2832b8",
+      "description": null,
+      "organizationType": "other",
+      "verificationStatus": "unverified",
+      "createdAt": "2026-12-07T13:39:24.220941+00:00",
+      "role": "owner"
+    }
+  },
+  "stixBundleV1": {
+    "id": "bundle--21a4d993-108e-451d-ad29-262b0e13468b",
+    "type": "bundle",
+    "objects": [
+      {
+        "id": "identity--002411ae-c8dc-58ab-9af5-d4db24ebc426",
+        "name": "E2E A 2832b8",
+        "type": "identity",
+        "created": "2026-12-07T13:39:24.073Z",
+        "modified": "2026-12-07T13:39:24.073Z",
+        "spec_version": "2.1",
+        "identity_class": "organization"
+      },
+      {
+        "id": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "name": "Synthetic credential-phishing domain 2832b8",
+        "type": "indicator",
+        "created": "2026-12-07T13:39:25.099Z",
+        "pattern": "[domain-name:value = 'login-2832b8.e2e.example.test']",
+        "modified": "2026-12-07T13:39:25.099Z",
+        "confidence": 80,
+        "valid_from": "2026-12-06T13:39:24.943Z",
+        "description": "SYNTHETIC TEST DATA — ThreatShare end-to-end check. Not real intelligence.",
+        "pattern_type": "stix",
+        "spec_version": "2.1",
+        "created_by_ref": "identity--002411ae-c8dc-58ab-9af5-d4db24ebc426",
+        "indicator_types": [
+          "malicious-activity"
+        ],
+        "object_marking_refs": [
+          "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+        ]
+      },
+      {
+        "id": "report--4d52e561-f04f-4993-8ebd-b51aa04f2ce0",
+        "name": "Synthetic credential-phishing domain 2832b8",
+        "type": "report",
+        "labels": [
+          "severity:high"
+        ],
+        "created": "2026-12-07T13:39:25.099Z",
+        "modified": "2026-12-07T13:39:25.099Z",
+        "published": "2026-12-07T13:39:25.099Z",
+        "confidence": 80,
+        "description": "SYNTHETIC TEST DATA — ThreatShare end-to-end check. Not real intelligence.",
+        "object_refs": [
+          "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+          "identity--002411ae-c8dc-58ab-9af5-d4db24ebc426"
+        ],
+        "report_types": [
+          "threat-report"
+        ],
+        "spec_version": "2.1",
+        "created_by_ref": "identity--002411ae-c8dc-58ab-9af5-d4db24ebc426",
+        "object_marking_refs": [
+          "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+        ]
+      }
+    ]
+  },
+  "publication_v1": {
+    "id": "7d8f4042-bcf3-41a0-82ea-c5419952bd62",
+    "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+    "threatVersionId": "b202c10e-0482-4930-ae18-ee6d85cd8fe4",
+    "versionNumber": 1,
+    "provider": "bcbcti",
+    "collectionId": "default",
+    "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+    "stixObjectVersion": "2026-12-07T13:39:25.099Z",
+    "publicationStatus": "registered",
+    "taxiiStatusId": "a3ae6943-59cc-4996-a669-6d68d1ef75e1",
+    "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "tarVersion": 1,
+    "receiptId": "5cbf8fc0-ef27-4773-93d9-7d0444e21e9b",
+    "submitAttempts": 1,
+    "pollCount": 2,
+    "submittedAt": "2026-12-07T13:39:26.743+00:00",
+    "registeredAt": "2026-12-07T13:39:36.595+00:00",
+    "lastPolledAt": "2026-12-07T13:39:36.595+00:00",
+    "errorCode": null,
+    "errorMessage": null,
+    "createdAt": "2026-12-07T13:39:26.187111+00:00",
+    "updatedAt": "2026-12-07T13:39:36.192032+00:00"
+  },
+  "publication_v1_events": [
+    {
+      "id": "8d864fb9-928c-4f63-baa6-5cffd423d252",
+      "event": "queued",
+      "detail": {
+        "version": 1,
+        "requested_by": "2637cf39-c37d-4bf0-8ac9-a6b412230642"
+      },
+      "createdAt": "2026-12-07T13:39:26.187111+00:00"
+    },
+    {
+      "id": "339587f9-9b9b-4375-a20e-d5663d8fbd2a",
+      "event": "submitted",
+      "detail": {
+        "http": 202,
+        "status": "pending",
+        "taxii_status_id": "a3ae6943-59cc-4996-a669-6d68d1ef75e1"
+      },
+      "createdAt": "2026-12-07T13:39:30.505108+00:00"
+    },
+    {
+      "id": "3ffc70a7-f5d7-4b9f-8844-bf24c4b2aec9",
+      "event": "registered",
+      "detail": {
+        "tar_id": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tar_version": 1
+      },
+      "createdAt": "2026-12-07T13:39:36.192032+00:00"
+    }
+  ],
+  "verificationStored": {
+    "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+    "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "tarVersion": 1,
+    "status": "verified",
+    "message": "The retrieved object matches the registered TAR commitment.",
+    "checks": {
+      "onChainChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+      "tarPayloadChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+      "tarChecksumMatch": true,
+      "payloadType": "stixBundle",
+      "artifactUrl": "http://bcbcti-storage.invalid:80/objects/tNLSFGCl3Bb81kpbEkXeliu3_DZ2zW8lAf0t29hSjEU.json",
+      "artifactHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+      "objectHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+      "artifactHashMatch": true
+    },
+    "verifiedAt": "2026-12-07T13:39:40.315Z",
+    "id": "1bd10874-5195-4243-a35e-b99a9a08d02c",
+    "source": "threatshare"
+  },
+  "verificationTampered": {
+    "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+    "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "tarVersion": 1,
+    "status": "mismatch",
+    "message": "The STIX object does not match the registered artifact hash.",
+    "checks": {
+      "onChainChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+      "tarPayloadChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+      "tarChecksumMatch": true,
+      "payloadType": "stixBundle",
+      "artifactUrl": "http://bcbcti-storage.invalid:80/objects/tNLSFGCl3Bb81kpbEkXeliu3_DZ2zW8lAf0t29hSjEU.json",
+      "artifactHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+      "objectHash": "d7f91c82668f6472c38f437fd184c2e5aaca2de39081576888e3198b103f7681",
+      "artifactHashMatch": false
+    },
+    "verifiedAt": "2026-12-07T13:39:40.886Z",
+    "id": "f2e3fdd7-b960-4802-89a7-00ccba859033",
+    "source": "provided"
+  },
+  "publication_v2": {
+    "id": "2280855a-e232-4c10-915a-9b7554a983dd",
+    "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+    "threatVersionId": "cc5ec0ca-27c3-4dc2-a00c-99ea39e0e214",
+    "versionNumber": 2,
+    "provider": "bcbcti",
+    "collectionId": "default",
+    "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+    "stixObjectVersion": "2026-12-07T13:39:42.153Z",
+    "publicationStatus": "registered",
+    "taxiiStatusId": "aac7b1ce-55f6-41ea-88f1-752a4206971a",
+    "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "tarVersion": 2,
+    "receiptId": "fe845083-5fc8-421d-905e-c86c03236199",
+    "submitAttempts": 1,
+    "pollCount": 2,
+    "submittedAt": "2026-12-07T13:39:42.89+00:00",
+    "registeredAt": "2026-12-07T13:39:51.63+00:00",
+    "lastPolledAt": "2026-12-07T13:39:51.63+00:00",
+    "errorCode": null,
+    "errorMessage": null,
+    "createdAt": "2026-12-07T13:39:42.341204+00:00",
+    "updatedAt": "2026-12-07T13:39:51.222834+00:00"
+  },
+  "publication_v2_events": [
+    {
+      "id": "0c98a7ee-db62-484b-baee-cbf3b64ec06d",
+      "event": "queued",
+      "detail": {
+        "version": 2,
+        "requested_by": "2637cf39-c37d-4bf0-8ac9-a6b412230642"
+      },
+      "createdAt": "2026-12-07T13:39:42.341204+00:00"
+    },
+    {
+      "id": "dd5a1bda-667e-4ba8-9537-2feca8a11935",
+      "event": "submitted",
+      "detail": {
+        "http": 202,
+        "status": "pending",
+        "taxii_status_id": "aac7b1ce-55f6-41ea-88f1-752a4206971a"
+      },
+      "createdAt": "2026-12-07T13:39:42.520329+00:00"
+    },
+    {
+      "id": "799eb7fa-6253-4a7e-aac7-40bd56b7ddb8",
+      "event": "registered",
+      "detail": {
+        "tar_id": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tar_version": 2
+      },
+      "createdAt": "2026-12-07T13:39:51.222834+00:00"
+    }
+  ],
+  "finishedAt": "2026-12-07T13:39:53.368Z",
+  "steps": [
+    {
+      "step": "Dependencies reachable (BCBCTI, Registry API, chain)",
+      "outcome": "pass",
+      "detail": [
+        {
+          "name": "bcbcti",
+          "ok": true,
+          "latencyMs": 17,
+          "detail": "BCBCTI TAXII Server"
+        },
+        {
+          "name": "registry_api",
+          "ok": true,
+          "latencyMs": 105,
+          "detail": "HTTP 404"
+        },
+        {
+          "name": "chain_rpc",
+          "ok": true,
+          "latencyMs": 23,
+          "detail": "chain 31337"
+        }
+      ]
+    },
+    {
+      "step": "Signed in four synthetic users through Supabase Auth",
+      "outcome": "pass"
+    },
+    {
+      "step": "Unauthenticated request is rejected (401)",
+      "outcome": "pass",
+      "detail": 401
+    },
+    {
+      "step": "Invalid JWT is rejected (401)",
+      "outcome": "pass",
+      "detail": 401
+    },
+    {
+      "step": "Organizations A, B, C created; analyst invited to A and accepted",
+      "outcome": "pass",
+      "detail": {
+        "inv": 201,
+        "acc": 200
+      }
+    },
+    {
+      "step": "Analyst submits a synthetic domain indicator (201)",
+      "outcome": "pass",
+      "detail": {
+        "threat": {
+          "id": "f2be7605-b385-4807-b70b-3ce7ea786565",
+          "publisherOrganizationId": "75c833ac-8cee-400e-9471-9e8871cec49e",
+          "createdBy": "2637cf39-c37d-4bf0-8ac9-a6b412230642",
+          "title": "Synthetic credential-phishing domain 2832b8",
+          "description": "SYNTHETIC TEST DATA — ThreatShare end-to-end check. Not real intelligence.",
+          "indicatorType": "domain",
+          "indicatorValue": "login-2832b8.e2e.example.test",
+          "indicatorCategory": "malicious-activity",
+          "confidence": 80,
+          "severity": "high",
+          "tlp": "green",
+          "sourceNote": "INTERNAL ONLY e2e 2832b8",
+          "referenceUrls": [],
+          "status": "submitted",
+          "firstSeenAt": "2026-12-06T13:39:24.943+00:00",
+          "lastSeenAt": null,
+          "expiresAt": null,
+          "currentVersion": 1,
+          "stixIndicatorId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+          "stixReportId": "report--4d52e561-f04f-4993-8ebd-b51aa04f2ce0",
+          "stixCreated": "2026-12-07T13:39:25.099Z",
+          "stixModified": "2026-12-07T13:39:25.099Z",
+          "revokedAt": null,
+          "revokedReason": null,
+          "createdAt": "2026-12-07T13:39:24.815816+00:00",
+          "updatedAt": "2026-12-07T13:39:24.815816+00:00"
+        }
+      }
+    },
+    {
+      "step": "Non-synthetic indicator is refused in this deployment (422)",
+      "outcome": "pass",
+      "detail": 422
+    },
+    {
+      "step": "Author cannot approve their own version (four-eyes, 403)",
+      "outcome": "pass",
+      "detail": 403
+    },
+    {
+      "step": "Unapproved report cannot be published (409)",
+      "outcome": "pass",
+      "detail": {
+        "error": {
+          "code": "not_publishable",
+          "message": "only approved reports can be published (status is submitted)",
+          "details": [
+            "only approved reports can be published (status is submitted)"
+          ],
+          "requestId": "7550ad59-9562-42cc-848d-784a88ede38c"
+        }
+      }
+    },
+    {
+      "step": "Owner approves version 1",
+      "outcome": "pass",
+      "detail": {
+        "threat": {
+          "id": "f2be7605-b385-4807-b70b-3ce7ea786565",
+          "publisherOrganizationId": "75c833ac-8cee-400e-9471-9e8871cec49e",
+          "createdBy": "2637cf39-c37d-4bf0-8ac9-a6b412230642",
+          "title": "Synthetic credential-phishing domain 2832b8",
+          "description": "SYNTHETIC TEST DATA — ThreatShare end-to-end check. Not real intelligence.",
+          "indicatorType": "domain",
+          "indicatorValue": "login-2832b8.e2e.example.test",
+          "indicatorCategory": "malicious-activity",
+          "confidence": 80,
+          "severity": "high",
+          "tlp": "green",
+          "sourceNote": "INTERNAL ONLY e2e 2832b8",
+          "referenceUrls": [],
+          "status": "approved",
+          "firstSeenAt": "2026-12-06T13:39:24.943+00:00",
+          "lastSeenAt": null,
+          "expiresAt": null,
+          "currentVersion": 1,
+          "stixIndicatorId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+          "stixReportId": "report--4d52e561-f04f-4993-8ebd-b51aa04f2ce0",
+          "stixCreated": "2026-12-07T13:39:25.099Z",
+          "stixModified": "2026-12-07T13:39:25.099Z",
+          "revokedAt": null,
+          "revokedReason": null,
+          "createdAt": "2026-12-07T13:39:24.815816+00:00",
+          "updatedAt": "2026-12-07T13:39:25.627514+00:00"
+        }
+      }
+    },
+    {
+      "step": "v1: publish request returns 202 queued (not registered)",
+      "outcome": "pass",
+      "detail": {
+        "publication": {
+          "id": "7d8f4042-bcf3-41a0-82ea-c5419952bd62",
+          "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+          "threatVersionId": "b202c10e-0482-4930-ae18-ee6d85cd8fe4",
+          "versionNumber": 1,
+          "provider": "bcbcti",
+          "collectionId": "default",
+          "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+          "stixObjectVersion": "2026-12-07T13:39:25.099Z",
+          "publicationStatus": "queued",
+          "taxiiStatusId": null,
+          "tarId": null,
+          "tarVersion": null,
+          "receiptId": null,
+          "submitAttempts": 0,
+          "pollCount": 0,
+          "submittedAt": null,
+          "registeredAt": null,
+          "lastPolledAt": null,
+          "errorCode": null,
+          "errorMessage": null,
+          "createdAt": "2026-12-07T13:39:26.187111+00:00",
+          "updatedAt": "2026-12-07T13:39:26.187111+00:00"
+        }
+      }
+    },
+    {
+      "step": "v1: a second publish of the same version is refused (409), no duplicate registration",
+      "outcome": "pass",
+      "detail": "already_published"
+    },
+    {
+      "step": "v1: BCBCTI registration completed",
+      "outcome": "pass",
+      "detail": {
+        "id": "7d8f4042-bcf3-41a0-82ea-c5419952bd62",
+        "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+        "threatVersionId": "b202c10e-0482-4930-ae18-ee6d85cd8fe4",
+        "versionNumber": 1,
+        "provider": "bcbcti",
+        "collectionId": "default",
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "stixObjectVersion": "2026-12-07T13:39:25.099Z",
+        "publicationStatus": "registered",
+        "taxiiStatusId": "a3ae6943-59cc-4996-a669-6d68d1ef75e1",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "receiptId": "5cbf8fc0-ef27-4773-93d9-7d0444e21e9b",
+        "submitAttempts": 1,
+        "pollCount": 2,
+        "submittedAt": "2026-12-07T13:39:26.743+00:00",
+        "registeredAt": "2026-12-07T13:39:36.595+00:00",
+        "lastPolledAt": "2026-12-07T13:39:36.595+00:00",
+        "errorCode": null,
+        "errorMessage": null,
+        "createdAt": "2026-12-07T13:39:26.187111+00:00",
+        "updatedAt": "2026-12-07T13:39:36.192032+00:00"
+      }
+    },
+    {
+      "step": "v1: observed states queued → submitted → registered",
+      "outcome": "info",
+      "detail": {
+        "taxiiStatusId": "a3ae6943-59cc-4996-a669-6d68d1ef75e1",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "receiptId": "5cbf8fc0-ef27-4773-93d9-7d0444e21e9b"
+      }
+    },
+    {
+      "step": "Report status is published only after registration",
+      "outcome": "pass",
+      "detail": "published"
+    },
+    {
+      "step": "Org A creates a group; Org B is invited and accepts",
+      "outcome": "pass",
+      "detail": {
+        "g": 201,
+        "invite": 201,
+        "accept": 200
+      }
+    },
+    {
+      "step": "Org A shares the exact published version with the group",
+      "outcome": "pass",
+      "detail": {
+        "share": {
+          "id": "062087f8-8030-4e32-966b-6715e066c973",
+          "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+          "threatVersionId": "b202c10e-0482-4930-ae18-ee6d85cd8fe4",
+          "sharingGroupId": "99d3299c-b63a-4fe4-b54d-ca0ab4175c94",
+          "sharedBy": "2637cf39-c37d-4bf0-8ac9-a6b412230642",
+          "sharedAt": "2026-12-07T13:39:38.580666+00:00",
+          "revokedAt": null,
+          "revokeReason": null
+        }
+      }
+    },
+    {
+      "step": "Org B (group member) sees the report in its feed",
+      "outcome": "pass",
+      "detail": {
+        "threats": [
+          {
+            "shareId": "062087f8-8030-4e32-966b-6715e066c973",
+            "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+            "versionNumber": 1,
+            "title": "Synthetic credential-phishing domain 2832b8",
+            "indicatorType": "domain",
+            "severity": "high",
+            "confidence": 80,
+            "tlp": "green",
+            "reportStatus": "published",
+            "publisherOrganizationId": "75c833ac-8cee-400e-9471-9e8871cec49e",
+            "publisherName": "E2E A 2832b8",
+            "sharingGroupId": "99d3299c-b63a-4fe4-b54d-ca0ab4175c94",
+            "groupName": "E2E pilot 2832b8",
+            "sharedAt": "2026-12-07T13:39:38.580666+00:00",
+            "publicationId": "7d8f4042-bcf3-41a0-82ea-c5419952bd62",
+            "publicationStatus": "registered",
+            "lastVerificationStatus": null,
+            "tlpLabel": "TLP:GREEN"
+          }
+        ]
+      }
+    },
+    {
+      "step": "Feed rows do not carry the indicator value",
+      "outcome": "pass"
+    },
+    {
+      "step": "Org B reads the shared version incl. indicator",
+      "outcome": "pass",
+      "detail": 200
+    },
+    {
+      "step": "The internal source note is never shared",
+      "outcome": "pass"
+    },
+    {
+      "step": "Org B can export the STIX bundle",
+      "outcome": "pass",
+      "detail": 200
+    },
+    {
+      "step": "Org B saw nothing before accepting the invitation",
+      "outcome": "pass"
+    },
+    {
+      "step": "Org C (not a member) cannot see or retrieve the report through any API call",
+      "outcome": "pass",
+      "detail": {
+        "feed": 0,
+        "shared": 404,
+        "sharedAsB": 404,
+        "threat": 404,
+        "publication": 404,
+        "verify": 404
+      }
+    },
+    {
+      "step": "Org B: stored copy verifies against the on-chain TAR commitment",
+      "outcome": "pass",
+      "detail": {
+        "verification": {
+          "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+          "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+          "tarVersion": 1,
+          "status": "verified",
+          "message": "The retrieved object matches the registered TAR commitment.",
+          "checks": {
+            "onChainChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+            "tarPayloadChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+            "tarChecksumMatch": true,
+            "payloadType": "stixBundle",
+            "artifactUrl": "http://bcbcti-storage.invalid:80/objects/tNLSFGCl3Bb81kpbEkXeliu3_DZ2zW8lAf0t29hSjEU.json",
+            "artifactHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+            "objectHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+            "artifactHashMatch": true
+          },
+          "verifiedAt": "2026-12-07T13:39:40.315Z",
+          "id": "1bd10874-5195-4243-a35e-b99a9a08d02c",
+          "source": "threatshare"
+        }
+      }
+    },
+    {
+      "step": "Verification result names exact TAR, version and time",
+      "outcome": "pass"
+    },
+    {
+      "step": "Org B: the copy served by BCBCTI also verifies",
+      "outcome": "pass",
+      "detail": {
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "status": "verified",
+        "message": "The retrieved object matches the registered TAR commitment.",
+        "checks": {
+          "onChainChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarPayloadChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarChecksumMatch": true,
+          "payloadType": "stixBundle",
+          "artifactUrl": "http://bcbcti-storage.invalid:80/objects/tNLSFGCl3Bb81kpbEkXeliu3_DZ2zW8lAf0t29hSjEU.json",
+          "artifactHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+          "objectHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+          "artifactHashMatch": true
+        },
+        "verifiedAt": "2026-12-07T13:39:40.544Z",
+        "id": "31a94e9e-6b9a-451b-872c-a7bcfe22eaa1",
+        "source": "bcbcti"
+      }
+    },
+    {
+      "step": "Tamper demo: a modified copy (confidence +1) → mismatch",
+      "outcome": "pass",
+      "detail": {
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "status": "mismatch",
+        "message": "The STIX object does not match the registered artifact hash.",
+        "checks": {
+          "onChainChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarPayloadChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarChecksumMatch": true,
+          "payloadType": "stixBundle",
+          "artifactUrl": "http://bcbcti-storage.invalid:80/objects/tNLSFGCl3Bb81kpbEkXeliu3_DZ2zW8lAf0t29hSjEU.json",
+          "artifactHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+          "objectHash": "d7f91c82668f6472c38f437fd184c2e5aaca2de39081576888e3198b103f7681",
+          "artifactHashMatch": false
+        },
+        "verifiedAt": "2026-12-07T13:39:40.886Z",
+        "id": "f2e3fdd7-b960-4802-89a7-00ccba859033",
+        "source": "provided"
+      }
+    },
+    {
+      "step": "Wrong STIX object id → mismatch",
+      "outcome": "pass",
+      "detail": {
+        "status": "mismatch",
+        "message": "The object id indicator--00000000-0000-4000-8000-000000000000 is not the registered object indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f.",
+        "stixObjectId": "indicator--00000000-0000-4000-8000-000000000000",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "verifiedAt": "2026-12-07T13:39:41.089Z",
+        "checks": {},
+        "id": "5d008a43-1f37-4cc0-88b3-1ff3e9cc98bc",
+        "source": "provided"
+      }
+    },
+    {
+      "step": "Registry API unreachable → unavailable (not verified)",
+      "outcome": "pass",
+      "detail": {
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "status": "unavailable",
+        "message": "Registry API unavailable: Registry API unreachable: fetch failed",
+        "checks": {},
+        "verifiedAt": "2026-12-07T13:39:41.653Z",
+        "id": "e853efae-7872-4c37-b61b-4e76932558ce",
+        "source": "threatshare"
+      }
+    },
+    {
+      "step": "Correction of a published report creates version 2 and returns it to review",
+      "outcome": "pass",
+      "detail": {
+        "threat": {
+          "id": "f2be7605-b385-4807-b70b-3ce7ea786565",
+          "publisherOrganizationId": "75c833ac-8cee-400e-9471-9e8871cec49e",
+          "createdBy": "2637cf39-c37d-4bf0-8ac9-a6b412230642",
+          "title": "Synthetic credential-phishing domain 2832b8",
+          "description": "SYNTHETIC TEST DATA — ThreatShare end-to-end check. Not real intelligence.",
+          "indicatorType": "domain",
+          "indicatorValue": "login-2832b8.e2e.example.test",
+          "indicatorCategory": "malicious-activity",
+          "confidence": 65,
+          "severity": "high",
+          "tlp": "green",
+          "sourceNote": "INTERNAL ONLY e2e 2832b8",
+          "referenceUrls": [],
+          "status": "submitted",
+          "firstSeenAt": null,
+          "lastSeenAt": null,
+          "expiresAt": null,
+          "currentVersion": 2,
+          "stixIndicatorId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+          "stixReportId": "report--4d52e561-f04f-4993-8ebd-b51aa04f2ce0",
+          "stixCreated": "2026-12-07T13:39:25.099Z",
+          "stixModified": "2026-12-07T13:39:42.153Z",
+          "revokedAt": null,
+          "revokedReason": null,
+          "createdAt": "2026-12-07T13:39:24.815816+00:00",
+          "updatedAt": "2026-12-07T13:39:41.804396+00:00"
+        }
+      }
+    },
+    {
+      "step": "v2: publish request returns 202 queued (not registered)",
+      "outcome": "pass",
+      "detail": {
+        "publication": {
+          "id": "2280855a-e232-4c10-915a-9b7554a983dd",
+          "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+          "threatVersionId": "cc5ec0ca-27c3-4dc2-a00c-99ea39e0e214",
+          "versionNumber": 2,
+          "provider": "bcbcti",
+          "collectionId": "default",
+          "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+          "stixObjectVersion": "2026-12-07T13:39:42.153Z",
+          "publicationStatus": "queued",
+          "taxiiStatusId": null,
+          "tarId": null,
+          "tarVersion": null,
+          "receiptId": null,
+          "submitAttempts": 0,
+          "pollCount": 0,
+          "submittedAt": null,
+          "registeredAt": null,
+          "lastPolledAt": null,
+          "errorCode": null,
+          "errorMessage": null,
+          "createdAt": "2026-12-07T13:39:42.341204+00:00",
+          "updatedAt": "2026-12-07T13:39:42.341204+00:00"
+        }
+      }
+    },
+    {
+      "step": "v2: a second publish of the same version is refused (409), no duplicate registration",
+      "outcome": "pass",
+      "detail": "already_published"
+    },
+    {
+      "step": "v2: BCBCTI registration completed",
+      "outcome": "pass",
+      "detail": {
+        "id": "2280855a-e232-4c10-915a-9b7554a983dd",
+        "threatReportId": "f2be7605-b385-4807-b70b-3ce7ea786565",
+        "threatVersionId": "cc5ec0ca-27c3-4dc2-a00c-99ea39e0e214",
+        "versionNumber": 2,
+        "provider": "bcbcti",
+        "collectionId": "default",
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "stixObjectVersion": "2026-12-07T13:39:42.153Z",
+        "publicationStatus": "registered",
+        "taxiiStatusId": "aac7b1ce-55f6-41ea-88f1-752a4206971a",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 2,
+        "receiptId": "fe845083-5fc8-421d-905e-c86c03236199",
+        "submitAttempts": 1,
+        "pollCount": 2,
+        "submittedAt": "2026-12-07T13:39:42.89+00:00",
+        "registeredAt": "2026-12-07T13:39:51.63+00:00",
+        "lastPolledAt": "2026-12-07T13:39:51.63+00:00",
+        "errorCode": null,
+        "errorMessage": null,
+        "createdAt": "2026-12-07T13:39:42.341204+00:00",
+        "updatedAt": "2026-12-07T13:39:51.222834+00:00"
+      }
+    },
+    {
+      "step": "v2: observed states submitted → registered",
+      "outcome": "info",
+      "detail": {
+        "taxiiStatusId": "aac7b1ce-55f6-41ea-88f1-752a4206971a",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 2,
+        "receiptId": "fe845083-5fc8-421d-905e-c86c03236199"
+      }
+    },
+    {
+      "step": "Version 2 updates the same TAR (same STIX id, next registry version)",
+      "outcome": "pass",
+      "detail": {
+        "v1": [
+          "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+          1
+        ],
+        "v2": [
+          "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+          2
+        ]
+      }
+    },
+    {
+      "step": "Version 2 verifies",
+      "outcome": "pass",
+      "detail": {
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 2,
+        "status": "verified",
+        "message": "The retrieved object matches the registered TAR commitment.",
+        "checks": {
+          "onChainChecksum": "c04308a32280e98360ed70c357d0fd33649f0b070a24adbb0388a2cff8440ebb",
+          "tarPayloadChecksum": "c04308a32280e98360ed70c357d0fd33649f0b070a24adbb0388a2cff8440ebb",
+          "tarChecksumMatch": true,
+          "payloadType": "stixBundle",
+          "artifactUrl": "http://bcbcti-storage.invalid:80/objects/XDeNfYeLqPZdCERLfWA9yNhdgmrCBG02_UuOv7NO1zA.json",
+          "artifactHash": "5c378d7d878ba8f65d08444b7d603dc8d85d826ac2046d36fd4b8ebfb34ed730",
+          "objectHash": "5c378d7d878ba8f65d08444b7d603dc8d85d826ac2046d36fd4b8ebfb34ed730",
+          "artifactHashMatch": true
+        },
+        "verifiedAt": "2026-12-07T13:39:52.026Z",
+        "id": "68e1a66f-ced1-48cf-8e1e-b00cbc1b6e73",
+        "source": "threatshare"
+      }
+    },
+    {
+      "step": "Version 1 still verifies against TAR version 1 (history preserved)",
+      "outcome": "pass",
+      "detail": {
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "status": "verified",
+        "message": "The retrieved object matches the registered TAR commitment.",
+        "checks": {
+          "onChainChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarPayloadChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarChecksumMatch": true,
+          "payloadType": "stixBundle",
+          "artifactUrl": "http://bcbcti-storage.invalid:80/objects/tNLSFGCl3Bb81kpbEkXeliu3_DZ2zW8lAf0t29hSjEU.json",
+          "artifactHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+          "objectHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+          "artifactHashMatch": true
+        },
+        "verifiedAt": "2026-12-07T13:39:52.236Z",
+        "id": "c50d9330-38c5-4bca-b3b8-970d76d9f008",
+        "source": "threatshare"
+      }
+    },
+    {
+      "step": "The v2 object does not verify against TAR version 1",
+      "outcome": "pass",
+      "detail": {
+        "stixObjectId": "indicator--aa9400dd-0fe0-4a36-8f80-f633ed030f8f",
+        "tarId": "urn:tar:eip155.31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "tarVersion": 1,
+        "status": "mismatch",
+        "message": "The STIX object does not match the registered artifact hash.",
+        "checks": {
+          "onChainChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarPayloadChecksum": "5af1538e871e3daabaa84c29b0ec007bfba9fd9dcbcfe71198b4898c73edb557",
+          "tarChecksumMatch": true,
+          "payloadType": "stixBundle",
+          "artifactUrl": "http://bcbcti-storage.invalid:80/objects/tNLSFGCl3Bb81kpbEkXeliu3_DZ2zW8lAf0t29hSjEU.json",
+          "artifactHash": "b4d2d21460a5dc16fcd64a5b1245de962bb7fc3676cd6f2501fd2ddbd8528c45",
+          "objectHash": "5c378d7d878ba8f65d08444b7d603dc8d85d826ac2046d36fd4b8ebfb34ed730",
+          "artifactHashMatch": false
+        },
+        "verifiedAt": "2026-12-07T13:39:52.567Z",
+        "id": "8ca442cc-55ac-4e5d-8d90-71d911b10a6f",
+        "source": "provided"
+      }
+    },
+    {
+      "step": "Revoking the share blocks Org B’s future access",
+      "outcome": "pass",
+      "detail": {
+        "revoke": 200,
+        "after": 404
+      }
+    },
+    {
+      "step": "Org B dashboard counts its passed verifications from the database",
+      "outcome": "pass",
+      "detail": {
+        "ownReports": 0,
+        "recentSharing": [],
+        "sharedWithUs": 0,
+        "awaitingReview": 0,
+        "reportsVisible": 0,
+        "publicationsFailed": 0,
+        "verificationsTotal": 5,
+        "verificationsPassed": 2,
+        "verificationsMismatch": 2,
+        "registeredPublications": 0,
+        "publicationsInProgress": 0
+      }
+    },
+    {
+      "step": "Publisher received in-app notifications for registrations",
+      "outcome": "pass",
+      "detail": [
+        "publication.registered",
+        "group.joined",
+        "publication.registered"
+      ]
+    }
+  ],
+  "result": "all checks passed"
+}
