@@ -12,6 +12,15 @@ const FEATURES = [
   ['lock', 'TLP-aware, group-scoped sharing'],
 ] as const;
 
+// Synthetic accounts from `pnpm seed:demo`; shown only by the dev server, never in a production build.
+const DEMO_PASSWORD = 'ThreatShare-demo-2026';
+const DEMO_LOGINS = [
+  ['demo-anna@threatshare-demo.example.test', 'Org A analyst'],
+  ['demo-alice@threatshare-demo.example.test', 'Org A owner'],
+  ['demo-bob@threatshare-demo.example.test', 'Org B owner'],
+  ['demo-carol@threatshare-demo.example.test', 'Org C owner'],
+] as const;
+
 export function LoginPage() {
   const { session } = useAuth();
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
@@ -166,6 +175,33 @@ export function LoginPage() {
               {busy ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}
             </Button>
           </form>
+
+          {import.meta.env.DEV && mode === 'signin' && (
+            <div className="mt-8 rounded-lg bg-surface-2 p-4 text-sm ring-1 ring-line">
+              <p className="font-medium">Demo logins</p>
+              <p className="mt-1 text-muted">
+                Password: <code className="select-all">{DEMO_PASSWORD}</code>
+              </p>
+              <ul className="mt-3 space-y-1">
+                {DEMO_LOGINS.map(([demoEmail, role]) => (
+                  <li key={demoEmail}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmail(demoEmail);
+                        setPassword(DEMO_PASSWORD);
+                        setError(null);
+                      }}
+                      className="w-full rounded-md px-2 py-1.5 text-left transition hover:bg-surface"
+                    >
+                      <span className="block font-medium">{role}</span>
+                      <span className="block text-xs break-all text-muted">{demoEmail}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </div>

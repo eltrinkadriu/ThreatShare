@@ -74,10 +74,26 @@ Supabase values to set in `.env` (from your project's settings):
 | `SUPABASE_SERVICE_ROLE_KEY` | threat writes, the publication worker and seed/e2e scripts; server side only |
 | `SUPABASE_DB_URL` | `pnpm db:migrate` and `pnpm db:test` (contains the database password) |
 
-Open http://localhost:5173, create an account, then create or join an organization. After
-`pnpm seed:demo`, sign in as `demo-anna@threatshare-demo.example.test` (Org A analyst),
-`demo-alice@…` (Org A owner), `demo-bob@…` (Org B) or `demo-carol@…` (Org C, outside the group)
-with `DEMO_PASSWORD`. The two-minute walkthrough is in `docs/demo-script.md`.
+Open http://localhost:5173, create an account, then create or join an organization.
+
+### Demo logins
+
+To try it with ready-made data, set this in your `.env`, then run `pnpm seed:demo`
+(with `pnpm dev` running):
+
+```
+DEMO_PASSWORD=ThreatShare-demo-2026
+```
+
+| Email | Password | Role |
+|---|---|---|
+| `demo-anna@threatshare-demo.example.test` | `ThreatShare-demo-2026` | Org A analyst (submits) |
+| `demo-alice@threatshare-demo.example.test` | `ThreatShare-demo-2026` | Org A owner (reviews) |
+| `demo-bob@threatshare-demo.example.test` | `ThreatShare-demo-2026` | Org B owner (receives) |
+| `demo-carol@threatshare-demo.example.test` | `ThreatShare-demo-2026` | Org C owner (outside the group) |
+
+These are synthetic accounts for your own local setup. Do not use this password on a shared or
+hosted instance. The two-minute walkthrough is in `docs/demo-script.md`.
 
 The e2e and seed scripts use the service-role key directly only to create the synthetic
 `*.example.test` users; their other steps go through the API as those users.
