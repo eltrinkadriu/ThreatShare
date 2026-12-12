@@ -8,6 +8,14 @@ ThreatShare lets participating organizations submit, review, share and verify st
 
 A successful verification proves that a copy matches the version that was registered. It does **not** prove that the intelligence is true — analyst confidence and review are separate concerns.
 
+## Live site
+
+https://threatshare-poc.vercel.app — sign in with one of the [demo logins](#demo-logins).
+
+Signing in, submitting, reviewing and sharing run online. Publishing to BCBCTI and verification need
+the local Compellio stack (see [Quick start](#quick-start)). The API is on a free plan, so the first
+request after a quiet period can take about a minute.
+
 ## Status
 
 | Phase | Scope | State |
@@ -92,8 +100,8 @@ DEMO_PASSWORD=ThreatShare-demo-2026
 | `demo-bob@threatshare-demo.example.test` | `ThreatShare-demo-2026` | Org B owner (receives) |
 | `demo-carol@threatshare-demo.example.test` | `ThreatShare-demo-2026` | Org C owner (outside the group) |
 
-These are synthetic accounts for your own local setup. Do not use this password on a shared or
-hosted instance. The two-minute walkthrough is in `docs/demo-script.md`.
+These are synthetic accounts, shared by the live site and local setups. Anyone can sign in to them,
+so never enter real data. The two-minute walkthrough is in `docs/demo-script.md`.
 
 The e2e and seed scripts use the service-role key directly only to create the synthetic
 `*.example.test` users; their other steps go through the API as those users.
