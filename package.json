@@ -25,7 +25,8 @@
     "db:test": "tsx --env-file-if-exists=.env scripts/db.ts test",
     "e2e": "tsx scripts/e2e.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
-    "seed:fill": "tsx scripts/seed-fill.ts"
+    "seed:fill": "tsx scripts/seed-fill.ts",
+    "seed:video": "tsx scripts/seed-video.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

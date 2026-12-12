@@ -21,6 +21,8 @@ function RequireAuth() {
 
   if (loading) return <div className="p-8 text-sm text-muted">Loading…</div>;
   if (!session) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  // Just signed in: wait for memberships, or Home would send everyone to onboarding.
+  if (!me && !meError) return <div className="p-8 text-sm text-muted">Loading…</div>;
   if (meError && !me) {
     return (
       <div className="mx-auto mt-16 max-w-md space-y-4 px-4">

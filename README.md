@@ -22,7 +22,7 @@ A successful verification proves that a copy matches the version that was regist
 
 Real runs on **Etherlink Shadownet** (chain 127823) passed on 8 Dec 2026: `docs/evidence/phase0-smoke-2026-12-08T13-48-03-796Z.json` and `docs/evidence/e2e-2026-12-08T13-49-10-070Z.json`. Start that stack with `pnpm compellio:up:shadownet` (needs a funded test-only wallet in `.env` as `DCAP_PRIVATE_KEY`).
 
-Still open (not code): demo video, screenshots and pilot evidence (`docs/adoption-plan.md` is a template).
+Still open (not code): the demo video and pilot evidence. No pilot has run yet; see `docs/adoption-plan.md`.
 
 ## Repository layout
 
@@ -45,12 +45,13 @@ docs/                    architecture, threat model, API, demo script, adoption 
 
 - Node.js ≥ 22 and pnpm 9 (`npm i -g pnpm@9`)
 - Docker Desktop (for the local Compellio stack)
+- A Supabase project (database and auth)
 
 ## Quick start
 
 ```bash
 pnpm install
-cp .env.example .env            # defaults work for the local stack
+cp .env.example .env            # then fill in the Supabase values (see below); Compellio defaults work as is
 pnpm compellio:up               # BCBCTI :8080, Registry API :6060, Anvil :8545 — bound to 127.0.0.1 only
 pnpm smoke:bcbcti               # real submit → status → manifest → TAR → on-chain verification
 pnpm db:migrate                 # needs SUPABASE_DB_URL in .env; applies supabase/migrations
@@ -60,23 +61,35 @@ pnpm test                       # unit tests
 pnpm typecheck
 pnpm e2e                        # real end-to-end run (stack + Supabase), writes docs/evidence/e2e-*.json
 pnpm seed:demo                  # demo data; needs DEMO_PASSWORD (≥ 12 chars) in .env
+pnpm seed:fill                  # optional: more reports and a second group, on top of seed:demo
+pnpm seed:video                 # cleaner demo data for recording; safe to run between takes
 ```
+
+Supabase values to set in `.env` (from your project's settings):
+
+| Variable | Used for |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | API access as the signed-in user |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | sign-in in the web app (same public values) |
+| `SUPABASE_SERVICE_ROLE_KEY` | threat writes, the publication worker and seed/e2e scripts; server side only |
+| `SUPABASE_DB_URL` | `pnpm db:migrate` and `pnpm db:test` (contains the database password) |
 
 Open http://localhost:5173, create an account, then create or join an organization. After
 `pnpm seed:demo`, sign in as `demo-anna@threatshare-demo.example.test` (Org A analyst),
 `demo-alice@…` (Org A owner), `demo-bob@…` (Org B) or `demo-carol@…` (Org C, outside the group)
 with `DEMO_PASSWORD`. The two-minute walkthrough is in `docs/demo-script.md`.
 
-`pnpm e2e` and `pnpm seed:demo` use `SUPABASE_SERVICE_ROLE_KEY` only to create the synthetic
-`*.example.test` users; every other step goes through the API as those users.
+The e2e and seed scripts use the service-role key directly only to create the synthetic
+`*.example.test` users; their other steps go through the API as those users.
 
 ## Authentication and authorization (Phase 1)
 
 - Supabase Auth (email + password). The API verifies every access token against the project's
   JWKS (ES256): signature, expiry, issuer, audience `authenticated`. Anon, service-role and
   anonymous-user tokens are rejected.
-- The API queries Supabase **with the caller's own token**, so Postgres RLS applies to every
-  request. It does not use the service-role key.
+- The API reads from Supabase **with the caller's own token**, so Postgres RLS applies to those
+  reads. The service-role key is used server side for the `ts_*` write functions and the
+  publication worker; it never reaches the browser.
 - Two layers: the API checks active membership and role first (`apps/api/src/authz.ts`), and the
   database enforces the same rules again in RLS policies and `SECURITY DEFINER` functions
   (`supabase/migrations/`). Clients can only read tables directly; every write that changes

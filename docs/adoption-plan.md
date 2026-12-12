@@ -26,15 +26,16 @@ intelligence. What is missing is a simple, local way to share it that a recipien
     and Cyber Risk Management* was approved on 29 Aug 2025 and applies to every licensed or
     supervised financial institution. Article 39 says: *"The FI should consider implementing cyber
     intelligence monitoring services and actively participate in cyber threat information sharing
-    agreements with trusted parties."* [5]
+    agreements with trusted parties."* [5] This is guidance ("should"), not an absolute duty, so we
+    sell it as a supervisory expectation and not as a fine to avoid.
   - **Kosovo, national level.** Law No. 08/L-173 on Cyber Security created the Cyber Security
     Agency, which also performs the national CERT function. [1][2]
   - **Albania.** Law No. 25/2024 "On Cybersecurity" covers critical and important infrastructure.
     Amendments bring it in line with the EU's NIS2 directive and add fines of up to 10 million lek
     (about €100,000). [9]
   - **EU.** NIS2 Article 29 sets up voluntary cybersecurity information-sharing arrangements. These
-    can use *"dedicated ICT platforms and automation tools"*, and entities must notify their
-    authority when they join one or leave it. [10]
+    can use *"dedicated ICT platforms and automation tools"*, and essential and important entities
+    must notify their authority when they join one or leave it. [10]
 - **The gaps.**
   - Analysts report a shortage of cyber experts, low awareness of reporting mechanisms and poor
     coordination between institutions in Kosovo. [4]
@@ -114,7 +115,7 @@ was shared.
 
 **Answer in one line:** the **user** is the security analyst in a Kosovo bank's SOC; the **buyer** is
 that bank's CISO or Head of Information Security, who sits on the KBA Cybersecurity Committee and
-must show the Central Bank that the bank takes part in threat sharing; the **way to reach them** is
+needs evidence for the Central Bank that the bank takes part in threat sharing; the **way to reach them** is
 that committee, through the KBA, with the Albanian Association of Banks as the next step.
 
 ## 4. Reaching the first customers
@@ -124,7 +125,7 @@ that committee, through the KBA, with the Albanian Association of Banks as the n
 | Channel | How | Target |
 |---|---|---|
 | **Warm introductions** | University network (UBT, University of Prishtina FIEK), lecturers and alumni working in SOCs and banks | Pilot organizations |
-| **Kosovo Banking Association, Cybersecurity Committee** | Ask the KBA for a 20-minute demo slot at a committee meeting; offer a free 4-week sector pilot on synthetic data that adds verification to the sector's MISP sharing | All 10–11 banks at once |
+| **Kosovo Banking Association, Cybersecurity Committee** | Ask the KBA for a 20-minute demo slot at a committee meeting; offer a free 4-week sector pilot on synthetic data that adds verification to the sector's MISP sharing | The member banks at once |
 | **STIKK** | Demo at a member event; MSSP and IT-company track | MSSPs, IT companies |
 | **Through MSSPs** | One MSSP brings 5–20 client organizations into a group (§6 MSSP tier) | Beachhead at scale |
 | **Community** | A monthly Prishtina "CTI hour" with real, safe cases, and a student CTF built on ThreatShare | Analysts, the talent pipeline |
@@ -137,6 +138,25 @@ that committee, through the KBA, with the Albanian Association of Banks as the n
 The first contact is a **demo and a pilot offer**, not a research interview: a one-page summary and
 the 2-minute video, sent to the KBA secretariat and the Cybersecurity Committee chair, asking for a
 demo slot and a pilot decision.
+
+**E-mail to the KBA, ready to send:**
+
+> **Subject:** 20-minute demo for the Cybersecurity Committee: proving that shared threat data was not changed
+>
+> Dear KBA team,
+>
+> In February 2025 the KBA agreed to join MISP. I have built ThreatShare, a working prototype that
+> adds one thing to that kind of sharing: a bank that receives an indicator can prove which
+> organization published it and that nobody changed it on the way.
+>
+> Could I show it to the Cybersecurity Committee in 20 minutes? If it is useful, I would offer two or
+> three member banks a free four-week pilot. It uses synthetic data only and needs no connection to
+> any bank system.
+>
+> Two-minute video: [video link]
+>
+> Kind regards,
+> Eltrin Kadriu
 
 ### 4.3 Letter of intent template (non-binding)
 
@@ -262,27 +282,36 @@ channel. It does **not** show willingness to pay for ThreatShare; only a pilot c
 
 ### 10.2 Outreach log
 
-| Date | Organization | Channel | Ask | Response | Follow-up |
+Status on 11 Dec 2026: **no organization has been contacted yet.** This is the contact order. A date
+goes in only when a message has really been sent.
+
+| Order | Organization (target) | Channel | Ask | Date sent | Response |
 |---|---|---|---|---|---|
-| *to fill* | | | | | |
+| 1 | Kosovo Banking Association, Cybersecurity Committee | KBA secretariat, +383 38 246 171 [17] | 20-minute demo slot (§4.2) | not yet | |
+| 2 | STIKK | Member-event team | Demo at a member event; introduction to two MSSPs | not yet | |
+| 3 | University lab (UBT, UIBM or FIEK) | Lecturer introduction | Test users for a pilot on synthetic data | not yet | |
+| 4 | Cyber Academy | Direct | Student exercise on ThreatShare | not yet | |
+| 5 | KOS-CERT | Official contact | Free anchor account, feedback | not yet | |
 
 ### 10.3 Letters of intent and pilots
 
-| Date | Organization | Type | File |
-|---|---|---|---|
-| *to fill* | | | `docs/evidence/adoption/…` |
+None yet (11 Dec 2026). Signed letters go in `docs/evidence/adoption/`.
 
 ## 11. Success metrics for the pilot
 
-| Metric | Source | Target *(H)* | Result |
-|---|---|---|---|
-| Active organizations | memberships plus activity | ≥ 2 | *to fill* |
-| Reports registered | `publications` with status `registered` | ≥ 10 | *to fill* |
-| % of publications that reach registered | `publications` | ≥ 95% | *to fill* |
-| % of untampered verifications that pass | `verifications` | 100% | *to fill* |
-| % of tampered copies detected | `verifications` (source `provided`) | 100% | *to fill* |
-| Time from approval to registration | audit and `publications` | < 1 min | *to fill* |
-| Willing to continue or pay | week-4 pilot decision | ≥ 1 organization | *to fill* |
+No pilot has run yet, so there are no pilot results. The test column shows what we measured ourselves
+on Etherlink Shadownet (8 and 11 Dec 2026) with synthetic data and our own demo organizations. It
+shows that the system works, not that customers want it.
+
+| Metric | Source | Pilot target *(H)* | Our own test | Pilot result |
+|---|---|---|---|---|
+| Active organizations | memberships plus activity | ≥ 2 | 2 demo organizations per run | no pilot yet |
+| Report versions registered | `publications` with status `registered` | ≥ 10 | 7 | no pilot yet |
+| % of publications that reach registered | `publications` | ≥ 95% | 7 of 7 (100%) | no pilot yet |
+| % of untampered verifications that pass | `verifications` | 100% | 9 of 9, not counting one check run during a simulated outage | no pilot yet |
+| % of tampered copies detected | `verifications` (source `provided`) | 100% | 5 of 5 | no pilot yet |
+| Time from publish request to registration | `publications` | < 1 min | 8 to 12 s in six cases, 56 s in one | no pilot yet |
+| Willing to continue or pay | week-4 pilot decision | ≥ 1 organization | cannot be tested alone | no pilot yet |
 
 ## 12. Sources
 
@@ -315,5 +344,5 @@ channel. It does **not** show willingness to pay for ThreatShare; only a pilot c
 26. FS-ISAC membership tiers (<https://www.fsisac.com/hubfs/25_Member%20Tiers%20Chart.pdf>); fee range as reported by NY DFS (2014): <https://www.dfs.ny.gov/industry_guidance/industry_letters/il20140206_fs_isac_participation>
 27. Market Research Future, *Europe Threat Intelligence Platform Market*: <https://www.marketresearchfuture.com/reports/europe-threat-intelligence-platform-market-62820>
 
-Check the exact article wording of [1], [9] and [10] against the official gazettes before the final
-report.
+Re-checked on 11 Dec 2026: the wording and date of [5], and the pages [10], [17], [18], [19] and
+[21]. The other sources are cited as first read.

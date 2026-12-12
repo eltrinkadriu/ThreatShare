@@ -31,3 +31,6 @@ Thumbs.db
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# demo video (upload it, do not commit ~50 MB)
+/video/
