@@ -30,7 +30,9 @@ request after a quiet period can take about a minute.
 
 Real runs on **Etherlink Shadownet** (chain 127823) passed on 8 Dec 2026: `docs/evidence/phase0-smoke-2026-12-08T13-48-03-796Z.json` and `docs/evidence/e2e-2026-12-08T13-49-10-070Z.json`. Start that stack with `pnpm compellio:up:shadownet` (needs a funded test-only wallet in `.env` as `DCAP_PRIVATE_KEY`).
 
-Still open (not code): the demo video and pilot evidence. No pilot has run yet; see `docs/adoption-plan.md`.
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1V6vIZabwbIs08YCcSrXGghpoROnFdlYj/view?usp=sharing), or [download from GitHub](https://github.com/eltrinkadriu/ThreatShare/releases/download/demo-video/ThreatShare_Demo_Video.mp4).
+
+Still open (not code): pilot evidence. No pilot has run yet; see `docs/adoption-plan.md`.
 
 ## Repository layout
 
